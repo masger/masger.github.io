@@ -69,7 +69,7 @@
           open: 'Åben', closed: 'Lukket', answers: 'svar', tap: 'Tryk på et svar.', change: 'Du kan ændre dit svar, så længe afstemningen er åben.',
           yourAnswer: 'Dit svar', send: 'Send', placeholder: 'Dit svar', isClosed: 'Afstemningen er lukket.', none: 'Ingen svar endnu',
           saved: 'Dit svar er registreret', rejected: 'Afstemningen er lukket', failed: 'Kunne ikke sende svar', offline: 'Ingen forbindelse',
-          lost: 'Mistede forbindelsen. Genindlæs siden.', quizName: 'Det er en quiz. Hvad skal vi kalde dig?', namePlaceholder: 'Dit navn',
+          lost: 'Mistede forbindelsen. Genindlæs siden.', quizName: 'Det er en quiz. Her er et navn til dig. Tryk Gem, eller skriv dit eget.', namePlaceholder: 'Dit navn',
           saveName: 'Gem', nameSaved: 'Navn gemt', you: 'Du spiller som', changeName: 'skift', right: 'Rigtigt!', wrong: 'Forkert',
           noAnswer: 'Du svarede ikke', correctWas: 'Rigtigt svar', points: 'point', total: 'Du har i alt', scores: 'Stilling', anonymous: 'Anonym',
           multiHint: 'Vælg alle, der passer, og tryk Send.', rankHint: 'Tryk på svarene i den rækkefølge, du vil have dem.', clear: 'Start forfra',
@@ -78,7 +78,7 @@
           open: 'Open', closed: 'Closed', answers: 'answers', tap: 'Tap an answer.', change: 'You can change your answer while the poll is open.',
           yourAnswer: 'Your answer', send: 'Send', placeholder: 'Your answer', isClosed: 'The poll is closed.', none: 'No answers yet',
           saved: 'Answer saved', rejected: 'The poll is closed', failed: 'Could not send the answer', offline: 'No connection',
-          lost: 'Connection lost. Reload the page.', quizName: 'This is a quiz. What should we call you?', namePlaceholder: 'Your name',
+          lost: 'Connection lost. Reload the page.', quizName: 'This is a quiz. Here is a name for you. Tap Save, or type your own.', namePlaceholder: 'Your name',
           saveName: 'Save', nameSaved: 'Name saved', you: 'You play as', changeName: 'change', right: 'Correct!', wrong: 'Wrong',
           noAnswer: 'You did not answer', correctWas: 'Correct answer', points: 'points', total: 'Your total', scores: 'Scores', anonymous: 'Anonymous',
           multiHint: 'Select all that apply and tap Send.', rankHint: 'Tap the answers in the order you prefer.', clear: 'Start over',
@@ -299,8 +299,32 @@
     if (t && left !== null) { t.textContent = `${left} ${T.seconds}`; t.classList.toggle('urgent', left <= 5); }
   }, 250);
 
+  /* Suggested quiz names: Latin anatomical terms, at most 24 characters. The phone picks
+   * one that nobody in the room uses yet and fills it in, so people need not type a name. */
+  const NAMES = ['Glomerulus', 'Tubulus', 'Ansa Henle', 'Nephron', 'Cortex renalis', 'Medulla renalis',
+    'Pelvis renalis', 'Papilla renalis', 'Capsula renalis', 'Ureter', 'Vesica urinaria', 'Urethra',
+    'Arteria renalis', 'Vena renalis', 'Aorta', 'Vena cava', 'Cor', 'Atrium', 'Ventriculus', 'Hepar',
+    'Lien', 'Pancreas', 'Gaster', 'Duodenum', 'Jejunum', 'Ileum', 'Caecum', 'Colon', 'Rectum', 'Pulmo',
+    'Trachea', 'Bronchus', 'Larynx', 'Pharynx', 'Oesophagus', 'Diaphragma', 'Cerebrum', 'Cerebellum',
+    'Hippocampus', 'Thalamus', 'Hypothalamus', 'Hypophysis', 'Pons', 'Medulla oblongata',
+    'Medulla spinalis', 'Glandula thyroidea', 'Glandula suprarenalis', 'Thymus', 'Femur', 'Tibia',
+    'Fibula', 'Patella', 'Humerus', 'Radius', 'Ulna', 'Clavicula', 'Scapula', 'Sternum', 'Sacrum',
+    'Coccyx', 'Atlas', 'Axis', 'Mandibula', 'Maxilla', 'Calcaneus', 'Talus', 'Biceps brachii',
+    'Triceps brachii', 'Deltoideus', 'Gluteus maximus', 'Sartorius', 'Gastrocnemius', 'Soleus',
+    'Masseter', 'Trapezius', 'Latissimus dorsi', 'Cornea', 'Retina', 'Iris', 'Cochlea', 'Stapes',
+    'Incus', 'Malleus', 'Nervus vagus', 'Nervus ischiadicus', 'Plexus brachialis', 'Tendo calcanei',
+    'Cutis', 'Hallux', 'Pollex'];
+  let suggested = '';
+  function freeName() {
+    const used = new Set(Object.values(data.names || {}).map((n) => String(n).toLowerCase()));
+    const free = NAMES.filter((n) => !used.has(n.toLowerCase()));
+    if (free.length) return free[Math.floor(Math.random() * free.length)];
+    return NAMES[Math.floor(Math.random() * NAMES.length)] + ' ' + (2 + Math.floor(Math.random() * 98));
+  }
+
   function nameForm(prompt) {
-    return `${prompt ? `<p>${prompt}</p>` : ''}<form id="nf"><input type="text" id="ni" maxlength="24" placeholder="${T.namePlaceholder}" autocomplete="off" value="${esc(myName)}">
+    if (!myName && !suggested) suggested = freeName();
+    return `${prompt ? `<p>${prompt}</p>` : ''}<form id="nf"><input type="text" id="ni" maxlength="24" placeholder="${T.namePlaceholder}" autocomplete="off" value="${esc(myName || suggested)}">
       <button class="btn primary" type="submit">${T.saveName}</button></form>`;
   }
 
