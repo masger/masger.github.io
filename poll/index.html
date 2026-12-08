@@ -73,7 +73,8 @@
           saveName: 'Gem', nameSaved: 'Navn gemt', you: 'Du spiller som', changeName: 'skift', right: 'Rigtigt!', wrong: 'Forkert',
           noAnswer: 'Du svarede ikke', correctWas: 'Rigtigt svar', points: 'point', total: 'Du har i alt', scores: 'Stilling', anonymous: 'Anonym',
           multiHint: 'Vælg alle, der passer, og tryk Send.', rankHint: 'Tryk på svarene i den rækkefølge, du vil have dem.', clear: 'Start forfra',
-          mean: 'Gennemsnit', seconds: 's', timeUp: 'Tiden er gået', yourOrder: 'Din rækkefølge' },
+          mean: 'Gennemsnit', seconds: 's', timeUp: 'Tiden er gået', yourOrder: 'Din rækkefølge',
+          waitReveal: 'Svaret kommer på skærmen om lidt.', youAnswered: 'Du svarede' },
     en: { title: 'Poll', enterCode: 'Enter the code shown on screen.', code: 'Code', join: 'Join', wait: 'Waiting for the next question …',
           open: 'Open', closed: 'Closed', answers: 'answers', tap: 'Tap an answer.', change: 'You can change your answer while the poll is open.',
           yourAnswer: 'Your answer', send: 'Send', placeholder: 'Your answer', isClosed: 'The poll is closed.', none: 'No answers yet',
@@ -82,7 +83,8 @@
           saveName: 'Save', nameSaved: 'Name saved', you: 'You play as', changeName: 'change', right: 'Correct!', wrong: 'Wrong',
           noAnswer: 'You did not answer', correctWas: 'Correct answer', points: 'points', total: 'Your total', scores: 'Scores', anonymous: 'Anonymous',
           multiHint: 'Select all that apply and tap Send.', rankHint: 'Tap the answers in the order you prefer.', clear: 'Start over',
-          mean: 'Mean', seconds: 's', timeUp: 'Time is up', yourOrder: 'Your order' },
+          mean: 'Mean', seconds: 's', timeUp: 'Time is up', yourOrder: 'Your order',
+          waitReveal: 'The answer will appear on screen shortly.', youAnswered: 'You answered' },
   };
 
   const q = new URLSearchParams(location.search);
@@ -384,6 +386,10 @@
       html += `<form id="tf"><textarea id="ti" maxlength="300" rows="4" placeholder="${T.placeholder}">${esc(draft)}</textarea>
         <button class="btn primary" type="submit">${T.send}</button></form>
         ${mine !== undefined ? `<p class="muted">${T.yourAnswer}: <b>${esc(mine)}</b></p>` : ''}`;
+    } else if (poll.quiz && correct === null) {
+      /* reveal="click": closed, but the presenter has not shown the answer yet */
+      const mineShown = mine === undefined ? '' : poll.type === 'choice' ? options[mine] : String(mine);
+      html += `<p><b>${T.timeUp}.</b> ${T.waitReveal}</p>` + (mineShown ? `<p class="muted">${T.youAnswered}: <b>${esc(mineShown)}</b></p>` : '');
     } else {
       if (correct !== null) {
         const pts = pointsFor(poll, dev);
