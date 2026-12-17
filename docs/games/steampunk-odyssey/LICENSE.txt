@@ -1,0 +1,62 @@
+Steampunk Odyssey
+Copyright (c) 2026 Michael Asger Andersen. All rights reserved.
+
+You may play the game in your browser at
+https://masger.github.io/games/steampunk-odyssey/ free of charge.
+
+No other rights are granted. The rules, the texts, the artwork, the user
+interface and the source code may not be copied, modified, redistributed,
+published elsewhere or used commercially, in digital or physical form,
+without prior written permission from the copyright holder.
+
+The copyright holder reserves all rights to publish the game in any form,
+including as a printed board game.
+
+The game is provided "as is", without warranty of any kind.
+
+Contact: https://masger.github.io/
+
+
+Third-party components
+======================
+
+The notices below apply only to the named components, not to the game.
+
+three.js
+--------
+Copyright 2010-2025 Three.js Authors
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Typefaces
+---------
+Cinzel, copyright The Cinzel Project Authors
+(https://github.com/NDISCOVER/Cinzel)
+Alegreya, copyright The Alegreya Project Authors
+(https://github.com/huertatipografica/Alegreya)
+
+Both typefaces are licensed under the SIL Open Font License, Version 1.1.
+The license text is available at https://openfontlicense.org
+
+Illustrations
+-------------
+The illustrations were generated with the image model DreamShaper XL
+(CreativeML Open RAIL++-M License).

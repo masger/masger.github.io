@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steampunk Odyssey</title>
+<meta name="description" content="Steampunk Odyssey is a worker placement board game for two to four commanders. Play the digital prototype in your browser.">
+<link rel="canonical" href="https://masger.github.io/games/steampunk-odyssey/">
+<meta property="og:title" content="Steampunk Odyssey">
+<meta property="og:description" content="A worker placement board game for two to four commanders. Play the digital prototype in your browser.">
+<meta property="og:image" content="https://masger.github.io/games/steampunk-odyssey/preview.jpg">
+<meta property="og:url" content="https://masger.github.io/games/steampunk-odyssey/">
+<meta property="og:type" content="website">
+<style>
+  :root { --night: #0d1424; --panel: #241910; --edge: #b08d4a; --brass: #e2be72; --text: #efe4cc; --muted: #b9ab8f; }
+  * { box-sizing: border-box; }
+  html { background: var(--night); }
+  body { margin: 0; min-height: 100vh; padding: 32px 16px 48px; color: var(--text); font: 18px/1.6 Georgia, "Times New Roman", serif;
+    background: radial-gradient(ellipse at 50% 0%, #1f2a4a 0%, var(--night) 65%); }
+  main { max-width: 760px; margin: 0 auto; background: var(--panel); border: 1px solid var(--edge); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 0 0 4px #1a120a, 0 18px 50px rgba(0, 0, 0, .55); }
+  img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--edge); }
+  .inner { padding: 28px 32px 30px; }
+  h1 { margin: 0 0 4px; color: var(--brass); font-size: 2.3rem; line-height: 1.15; font-weight: 700; letter-spacing: .04em; font-variant: small-caps; text-wrap: balance; }
+  h2 { margin: 30px 0 6px; color: var(--brass); font-size: 1.05rem; font-weight: 700; letter-spacing: .03em; }
+  p { margin: 0 0 14px; }
+  .lead { color: var(--brass); font-style: italic; font-size: 1.1rem; }
+  .play { display: inline-block; margin: 10px 0 6px; padding: 13px 30px; border-radius: 9px; border: 1px solid #f3d894;
+    background: linear-gradient(#e9c77c, #b98f41); color: #20150a; font-weight: 700; font-size: 1.1rem; letter-spacing: .05em; text-decoration: none; }
+  .play:hover, .play:focus-visible { background: linear-gradient(#f5d894, #c99c49); outline: 2px solid var(--text); outline-offset: 3px; }
+  .note, .small { color: var(--muted); font-size: .9rem; }
+  .small { line-height: 1.55; }
+  a { color: var(--brass); }
+  hr { border: 0; border-top: 1px solid #4a3a22; margin: 28px 0 0; }
+  @media (max-width: 520px) { body { font-size: 17px; padding: 12px 8px 32px; } .inner { padding: 22px 18px 24px; } h1 { font-size: 1.8rem; } }
+</style>
+</head>
+<body>
+<main>
+  <img src="preview.jpg" width="1200" height="300" alt="Four building cards from the game: a brass observatory, a dry dock, a library and a steam foundry.">
+  <div class="inner">
+    <h1>Steampunk Odyssey</h1>
+    <p class="lead">A worker placement board game for two to four commanders, human or bot.</p>
+    <p>You guard a planet rich in copper, coal, electrum and crystal. On your turn you send one worker to a mine, to the town, out into space or to a building in your own base. The space pirates attack after the rounds, and all commanders defend the planet together. After round 12 the commander with the most science wins.</p>
+    <p><a class="play" href="play.html">Play the game</a></p>
+    <p class="note">Prototype, version <span id="version">0.41</span>. The rules still change. The game is made for a computer screen with a mouse, and it is one file of <span id="size">15</span> MB, so the first load takes a moment.</p>
+
+    <hr>
+    <h2>Copyright and licence</h2>
+    <p class="small">&copy; 2026 Michael Asger Andersen. All rights reserved. You are welcome to play the game on this page for free. The rules, texts, artwork and code may not be copied, changed, redistributed or used commercially without my written permission. This digital version is the prototype of a board game.</p>
+    <p class="small">The game uses <a href="https://threejs.org/">three.js</a> (MIT License) and the typefaces Cinzel and Alegreya (SIL Open Font License 1.1). The illustrations were generated with the image model DreamShaper XL. The full notice is in <a href="LICENSE.txt">LICENSE.txt</a>.</p>
+    <p class="small"><a href="https://masger.github.io/">masger.github.io</a></p>
+  </div>
+</main>
+</body>
+</html>
